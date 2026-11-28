@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F4F5F7;
+  color: #111827;
+  display: flex;
+  min-height: 100vh;
+}
+/* Sidebar */
+.sidebar {
+  width: 248px;
+  background: #1E1B18;
+  color: #F3F4F6;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  flex-shrink: 0;
+  border-right: 1px solid #2E2925;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 12px 8px;
+  border-bottom: 1px solid #332D28;
+  margin-bottom: 8px;
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #B91C1C;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand-title { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+.brand-sub { font-size: 10.5px; color: #D6C7B8; margin-top: 1px; }
+.nav-cat {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #A89888;
+  margin: 7px 6px 3px 6px;
+  font-weight: 800;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5.5px 9px;
+  border-radius: 6px;
+  font-size: 11.2px;
+  color: #E5E0DC;
+  text-decoration: none;
+  margin-bottom: 2px;
+}
+.nav-item.active {
+  background: #B91C1C;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.nav-badge {
+  font-size: 9.5px;
+  background: rgba(255,255,255,0.16);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #332D28;
+  font-size: 10.5px;
+  color: #C5B8AC;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.user-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
+
+/* Main Container */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.crumb {
+  font-size: 11px;
+  color: #6B7280;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.crumb b { color: #B91C1C; }
+.title-row { display: flex; align-items: center; gap: 10px; }
+.page-title { font-size: 20px; font-weight: 800; color: #111827; }
+.page-desc { font-size: 12px; color: #4B5563; margin-top: 2px; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.btn-primary { background: #B91C1C; color: #FFFFFF; box-shadow: 0 1px 2px rgba(185,28,28,0.25); }
+.btn-success { background: #15803D; color: #FFFFFF; }
+.btn-secondary { background: #FFFFFF; color: #374151; border-color: #D1D5DB; }
+.btn-amber { background: #FEF3C7; color: #92400E; border-color: #FCD34D; }
+.btn-danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+
+/* Sub-navigation Tabs inside each Module (makes it obvious how to switch between Listado and Cargar Nuevo!) */
+.module-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #E5E7EB;
+  padding-bottom: 0;
+}
+.mod-tab {
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4B5563;
+  background: #ECEEF2;
+  border: 1px solid #D1D5DB;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  text-decoration: none;
+}
+.mod-tab.active {
+  background: #FFFFFF;
+  color: #B91C1C;
+  border-top: 3px solid #B91C1C;
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid #B91C1C;
+}
+.kpi-lbl { font-size: 11px; color: #6B7280; font-weight: 700; text-transform: uppercase; }
+.kpi-val { font-size: 20px; font-weight: 800; color: #111827; margin: 3px 0; }
+.kpi-sub { font-size: 11px; color: #15803D; font-weight: 600; }
+
+/* Card & Table */
+.surface-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 16px;
+  background: #F9FAFB;
+  border-bottom: 1px solid #E5E7EB;
+  gap: 10px;
+}
+.search-box {
+  flex: 1;
+  max-width: 430px;
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #374151;
+}
+.pill-group { display: flex; gap: 6px; }
+.filter-pill {
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+}
+.filter-pill.active {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border-color: #FCA5A5;
+}
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.8px;
+}
+.ui-table th {
+  text-align: left;
+  padding: 9px 14px;
+  background: #F3F4F6;
+  color: #374151;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-bottom: 1px solid #D1D5DB;
+}
+.ui-table td {
+  padding: 9.5px 14px;
+  border-bottom: 1px solid #E5E7EB;
+  vertical-align: middle;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.bg-green { background: #DCFCE7; color: #166534; }
+.bg-blue { background: #DBEAFE; color: #1E40AF; }
+.bg-amber { background: #FEF3C7; color: #92400E; }
+.bg-red { background: #FEE2E2; color: #991B1B; }
+
+.act-group { display: inline-flex; gap: 5px; }
+.act-chip {
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+  color: #1F2937;
+}
+.act-chip.primary { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.act-chip.edit { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
+.act-chip.del { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+
+.table-footer {
+  margin-top: auto;
+  padding: 10px 16px;
+  background: #F9FAFB;
+  border-top: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #4B5563;
+}
+
+/* Friendly Step-by-Step Builder / Form Layout */
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+.step-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #F3F4F6;
+}
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #B91C1C;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step-title { font-size: 13.5px; font-weight: 800; color: #111827; }
+.step-sub { font-size: 11px; color: #6B7280; margin-left: auto; }
+
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.form-row-3 { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr; gap: 10px 12px; }
+.f-group { display: flex; flex-direction: column; gap: 4px; }
+.f-group.full { grid-column: 1 / -1; }
+.f-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #374151;
+  display: flex;
+  justify-content: space-between;
+}
+.f-quick-link { color: #B91C1C; font-size: 10.5px; font-weight: 700; }
+.f-input {
+  background: #FFFFFF;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 12px;
+  color: #111827;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.f-input.active { border-color: #B91C1C; background: #FFFDFD; }
+
+/* Quick Add Bar inside Builders (for adding ingredients to a Recipe, items to an Order, etc.) */
+.quick-add-bar {
+  display: grid;
+  grid-template-columns: 1.8fr 0.8fr 0.8fr auto;
+  gap: 8px;
+  background: #FEF2F2;
+  border: 1px dashed #F87171;
+  padding: 9px 12px;
+  border-radius: 8px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+.summary-panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.summary-item {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 11.5px;
+}
+.summary-item-title { font-weight: 800; color: #111827; margin-bottom: 2px; }
+.summary-total-box {
+  margin-top: auto;
+  background: #1E1B18;
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+.summary-total-lbl { font-size: 11px; color: #D6C7B8; text-transform: uppercase; font-weight: 700; }
+.summary-total-val { font-size: 22px; font-weight: 800; color: #FCD34D; margin-top: 2px; }
+
+/* Modal overlay */
+.modal-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-card {
+  width: 660px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+</style></head>
+<body>
+  
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">FP</div>
+        <div>
+          <div class="brand-title">Fábrica de Pastas</div>
+          <div class="brand-sub">Sistema Integral de Gestión</div>
+        </div>
+      </div>
+<div class="nav-cat">OPERACIÓN DIARIA</div>
+<a href="vista_01_inicio_panel_operativo.html" class="nav-item"><span>Panel Operativo del Día</span><span>›</span></a>
+<a href="vista_02_clientes_listado.html" class="nav-item"><span>Clientes y Cta. Cte.</span><span>›</span></a>
+<a href="vista_09_pedidos_listado.html" class="nav-item"><span>Pedidos de Clientes</span><span>›</span></a>
+<a href="vista_11_hojas_ruta_listado.html" class="nav-item"><span>Hojas de Ruta y Remitos</span><span>›</span></a>
+<a href="vista_13_donaciones_sobrantes.html" class="nav-item"><span>Donaciones a Hogares</span><span>›</span></a>
+<a href="vista_14_facturacion_listado.html" class="nav-item"><span>Facturación y Cobros</span><span>›</span></a>
+<a href="vista_16_cobros_y_caja_diaria.html" class="nav-item"><span>Control de Caja Diaria</span><span>›</span></a>
+<div class="nav-cat">PRODUCCIÓN Y PLANTA</div>
+<a href="vista_05_productos_catalogo.html" class="nav-item"><span>Catálogo Pastas y Salsas</span><span>›</span></a>
+<a href="vista_07_recetas_listado.html" class="nav-item active"><span>Recetas de Elaboración</span><span>›</span></a>
+<a href="vista_17_plan_produccion_diario.html" class="nav-item"><span>Planificación Diaria</span><span>›</span></a>
+<a href="vista_18_ordenes_produccion_planta.html" class="nav-item"><span>Órdenes de Producción</span><span>›</span></a>
+<a href="vista_19_maquinarias_parque.html" class="nav-item"><span>Parque de Maquinarias</span><span>›</span></a>
+<a href="vista_20_mantenimiento_cierre_jornada.html" class="nav-item"><span>Mantenimiento Fin Día</span><span>›</span></a>
+<div class="nav-cat">COMPRAS Y PROVEEDORES</div>
+<a href="vista_21_materias_primas_stock.html" class="nav-item"><span>Materias Primas y Stock</span><span>›</span></a>
+<a href="vista_23_proveedores_padron.html" class="nav-item"><span>Padrón de Proveedores</span><span>›</span></a>
+<a href="vista_25_notas_pedido_insumos.html" class="nav-item"><span>Notas de Pedido Insumo</span><span>›</span></a>
+<a href="vista_26_presupuestos_comparativa.html" class="nav-item"><span>Compulsa Presupuestos</span><span>›</span></a>
+<a href="vista_27_ordenes_compra_emision.html" class="nav-item"><span>Órdenes de Compra</span><span>›</span></a>
+<a href="vista_28_recepcion_remitos_facturas_compra.html" class="nav-item"><span>Remitos y Fact. Compra</span><span>›</span></a>
+<a href="vista_29_pagos_proveedores_tesoreria.html" class="nav-item"><span>Pagos a Proveedores</span><span>›</span></a>
+<div class="nav-cat">PERSONAL Y PARÁMETROS</div>
+<a href="vista_30_empleados_y_parametros.html" class="nav-item"><span>Empleados y Legajos</span><span>›</span></a>
+<a href="vista_32_parametros_domicilios_iva_pagos.html" class="nav-item"><span>Domicilios, IVA y Pagos</span><span>›</span></a>
+
+      <div class="sidebar-foot">
+        <span class="user-dot"></span>
+        <div><strong>J. E. Alvarez</strong> · Turno Activo</div>
+      </div>
+    </aside>
+  <main class="main">
+    <header class="top-bar">
+      <div>
+        <div class="crumb">Producción y Planta  /  Recetas de Elaboración  /  <b>Listado de Recetas</b></div>
+        <div class="page-title">Recetas y Procedimientos de Fabricación</div>
+        <div class="page-desc">Cada producto tiene asignada una receta que indica la lista de materias primas, la cantidad de cada una y el procedimiento.</div>
+      </div>
+      <div class="top-actions">
+        <a href="javascript:void(0)" onclick="exportarTablaCSV(event)" class="btn btn-secondary">⬇ Exportar CSV</a>
+        <a href="vista_08_recetas_constructor_alta.html" class="btn btn-primary">+ Cargar Nueva Receta</a>
+      </div>
+    </header>
+    <nav class="module-tabs"><a href="vista_07_recetas_listado.html" class="mod-tab active">📖 Listado de Recetas Activas (21)</a><a href="vista_08_recetas_constructor_alta.html" class="mod-tab ">➕ Constructor: Cargar / Editar Receta Paso a Paso</a></nav>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Recetas Registradas</div>
+        <div class="kpi-val">21 recetas</div>
+        <div class="kpi-sub">18 pastas + 3 salsas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Rendimiento Base</div>
+        <div class="kpi-val">10,0 kg / lote</div>
+        <div class="kpi-sub">Escalable en OrdenProduccion</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Maquinarias Vinculadas</div>
+        <div class="kpi-val">5 equipos</div>
+        <div class="kpi-sub">Amasadora, Sobadora, Raviolera, etc.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Explosión de Insumos</div>
+        <div class="kpi-val">Automática</div>
+        <div class="kpi-sub">Calcula MateriaPrima necesaria</div>
+      </div></section>
+    <section class="surface-card">
+      <div class="toolbar">
+        <div class="search-box">🔍 Buscar receta por código, nombre del producto, ingrediente o maquinaria...</div>
+        <div class="pill-group"><span class="filter-pill active">Todas las Recetas (21)</span><span class="filter-pill ">Pastas Rellenas (10)</span><span class="filter-pill ">Pastas Largas y Ñoquis (8)</span><span class="filter-pill ">3 Salsas (3)</span></div>
+      </div>
+      <table class="ui-table">
+        <thead><tr><th>Código Receta</th><th>Producto Asignado</th><th>Maquinaria Utilizada</th><th>Rendimiento Lote</th><th>Lista de Materias Primas y Cantidades (por 10 kg)</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody><tr><td><strong>REC-001</strong></td><td>PROD-01 — Ravioles de Ricota y Nuez</td><td>MAQ-02 (Raviolera RV-01)</td><td>10,0 kg</td><td>Harina 0000 (4,5 kg) · Ricota (3,8 kg) · Huevos (1,7 kg) · Nuez (0,4 kg)</td><td><span class="badge bg-green">Vigente</span></td><td><span class="act-group"><span class="act-chip primary">Abrir en Constructor</span><span class="act-chip edit">Editar Ingredientes</span><span class="act-chip del">Eliminar</span></span></td></tr><tr><td><strong>REC-002</strong></td><td>PROD-02 — Tallarines al Huevo Finos</td><td>MAQ-03 (Sobadora SB-02)</td><td>10,0 kg</td><td>Harina 0000 (6,8 kg) · Sémola candeal (1,2 kg) · Huevos frescos (2,0 kg)</td><td><span class="badge bg-green">Vigente</span></td><td><span class="act-group"><span class="act-chip primary">Abrir en Constructor</span><span class="act-chip edit">Editar Ingredientes</span><span class="act-chip del">Eliminar</span></span></td></tr><tr><td><strong>REC-003</strong></td><td>PROD-03 — Sorrentinos Jamón y Muzz.</td><td>MAQ-04 (Sorrentinera NQ-01)</td><td>10,0 kg</td><td>Harina 0000 (4,2 kg) · Muzzarella (3,2 kg) · Jamón (1,4 kg) · Huevos (1,2 kg)</td><td><span class="badge bg-green">Vigente</span></td><td><span class="act-group"><span class="act-chip primary">Abrir en Constructor</span><span class="act-chip edit">Editar Ingredientes</span><span class="act-chip del">Eliminar</span></span></td></tr><tr><td><strong>REC-004</strong></td><td>PROD-04 — Salsa Fileto Artesanal</td><td>MAQ-06 (Marmita Térmica)</td><td>10,0 kg</td><td>Tomate triturado (8,5 kg) · Cebolla y Ajo (1,2 kg) · Aceite y Especias (0,3 kg)</td><td><span class="badge bg-blue">Vigente</span></td><td><span class="act-group"><span class="act-chip primary">Abrir en Constructor</span><span class="act-chip edit">Editar Ingredientes</span><span class="act-chip del">Eliminar</span></span></td></tr><tr><td><strong>REC-007</strong></td><td>PROD-07 — Ñoquis de Papa Especiales</td><td>MAQ-04 (Ñoquera NQ-01)</td><td>10,0 kg</td><td>Papa seleccionada (7,0 kg) · Harina 0000 (2,2 kg) · Huevos y Queso (0,8 kg)</td><td><span class="badge bg-green">Vigente</span></td><td><span class="act-group"><span class="act-chip primary">Abrir en Constructor</span><span class="act-chip edit">Editar Ingredientes</span><span class="act-chip del">Eliminar</span></span></td></tr></tbody>
+      </table>
+      <div class="table-footer">
+        <div>Haga clic en '+ Cargar Nueva Receta' o en 'Abrir en Constructor' para agregar o modificar ingredientes y pasos de elaboración.</div>
+        <div class="act-group">
+          <span class="act-chip">« Anterior</span>
+          <span class="act-chip primary">Página 1 de 4</span>
+          <span class="act-chip">Siguiente »</span>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+<script>
+function exportarTablaCSV(e) {
+  if (e) e.preventDefault();
+  var rows = [];
+  var table = document.querySelector('main table');
+  if (table) {
+    table.querySelectorAll('tr').forEach(function(tr) {
+      var cols = [];
+      tr.querySelectorAll('th, td').forEach(function(cell) {
+        var txt = (cell.innerText || cell.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt.toUpperCase() === 'ACCIONES') return;
+        if (cell.querySelector('.btn, a.action-link') && cell === tr.lastElementChild && tr.querySelectorAll('td').length > 2) return;
+        cols.push('"' + txt.replace(/"/g, '""') + '"');
+      });
+      if (cols.length) rows.push(cols.join(';'));
+    });
+  } else {
+    rows.push('"Indicador";"Valor"');
+    document.querySelectorAll('.kpi-card, .card').forEach(function(card) {
+      var t = (card.innerText || '').replace(/\s+/g, ' ').trim();
+      if (t) rows.push('"' + t.replace(/"/g, '""') + '";"Activo"');
+    });
+  }
+  var csv = '\uFEFF' + rows.join('\r\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  var fname = (location.pathname.split('/').pop() || 'exportacion').replace(/\.html$/i, '') + '.csv';
+  var link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = fname;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  var toast = document.getElementById('export-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'export-toast';
+    toast.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#1f2937;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:9999;transition:opacity .25s;';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = 'Exportado: ' + fname;
+  toast.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(function(){ toast.style.opacity = '0'; }, 2600);
+}
+</script>
+</body>
+</html>

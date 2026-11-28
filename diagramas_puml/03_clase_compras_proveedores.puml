@@ -1,0 +1,206 @@
+@startuml
+mainframe class Compra a Proveedores
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class NotaPedidoInsumo {
+  - idNotaPedidoInsumo: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - tipoCompra: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleNotaPedidoInsumo {
+  - idDetalleNotaPedido: int
+  - idNotaPedidoInsumo: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadSolicitada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class RemitoProveedor {
+  - idRemitoProveedor: int
+  - idOrdenCompra: int
+  - idProveedor: int
+  - fechaRecepcion: Date
+  - conformidad: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoProveedor {
+  - idDetalleRemitoProveedor: int
+  - idRemitoProveedor: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadRecibida: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PresupuestoProveedor {
+  - idPresupuestoProveedor: int
+  - idNotaPedidoInsumo: int
+  - idProveedor: int
+  - fechaEmision: Date
+  - fechaVencimiento: Date
+  - totalCotizado: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetallePresupuestoProveedor {
+  - idDetallePresupuesto: int
+  - idPresupuestoProveedor: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class MateriaPrima {
+  - idMateriaPrima: int
+  - nombre: String
+  - unidadMedida: String
+  - stockActual: float
+  - stockMinimo: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobanteCompra {
+  - idComprobanteCompra: int
+  - idOrdenCompra: int
+  - idProveedor: int
+  - numeroFactura: String
+  - cae: String
+  - fechaEmision: Date
+  - total: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Proveedor {
+  - idProveedor: int
+  - idPersona: int
+  - rubro: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenCompra {
+  - idOrdenCompra: int
+  - idPresupuestoProveedor: int
+  - idProveedor: int
+  - fechaEmision: Date
+  - totalOrden: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleOrdenCompra {
+  - idDetalleOrdenCompra: int
+  - idOrdenCompra: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleComprobanteCompra {
+  - idDetalleComprobanteCompra: int
+  - idComprobanteCompra: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class FormaPago {
+  - idFormaPago: int
+  - descripcion: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobantePagoProveedor {
+  - idComprobantePagoProveedor: int
+  - idComprobanteCompra: int
+  - idProveedor: int
+  - idFormaPago: int
+  - fechaPago: Date
+  - importePagado: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+NotaPedidoInsumo "1" -- "1..*" DetalleNotaPedidoInsumo
+DetalleNotaPedidoInsumo "0..*" -- "1" MateriaPrima
+NotaPedidoInsumo "1" -- "0..*" PresupuestoProveedor
+Proveedor "1" -- "0..*" PresupuestoProveedor
+PresupuestoProveedor "1" -- "1..*" DetallePresupuestoProveedor
+DetallePresupuestoProveedor "0..*" -- "1" MateriaPrima
+PresupuestoProveedor "1" -- "0..1" OrdenCompra
+Proveedor "1" -- "0..*" OrdenCompra
+OrdenCompra "1" -- "1..*" DetalleOrdenCompra
+DetalleOrdenCompra "0..*" -- "1" MateriaPrima
+OrdenCompra "1" -- "0..*" RemitoProveedor
+RemitoProveedor "1" -- "1..*" DetalleRemitoProveedor
+DetalleRemitoProveedor "0..*" -- "1" MateriaPrima
+OrdenCompra "1" -- "0..*" ComprobanteCompra
+ComprobanteCompra "1" -- "1..*" DetalleComprobanteCompra
+DetalleComprobanteCompra "0..*" -- "1" MateriaPrima
+ComprobanteCompra "1" -- "0..*" ComprobantePagoProveedor
+Proveedor "1" -- "0..*" ComprobantePagoProveedor
+FormaPago "1" -- "0..*" ComprobantePagoProveedor
+@enduml

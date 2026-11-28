@@ -1,0 +1,25 @@
+@startuml
+mainframe act RegistrarMantenimiento
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Crear mantenimiento"
+--> "SeleccionarMaquinaria"
+if "¿existe máquina?" then
+  -right-> [No] "CrearMaquinaria (o-o)"
+  --> "RegistrarTareaLimpieza"
+else
+  --> [Si] "RegistrarTareaLimpieza"
+endif
+partition "<<iterative>> LOOP" {
+  "RegistrarTareaLimpieza" --> if "¿Agregar+?" then
+    --> [s] "RegistrarTareaLimpieza"
+  else
+    --> [n] "GuardarMantenimiento"
+  endif
+}
+"GuardarMantenimiento" --> (*)
+@enduml

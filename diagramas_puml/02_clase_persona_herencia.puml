@@ -1,0 +1,135 @@
+@startuml
+mainframe class Persona y herencia
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Cliente {
+  - idCliente: int
+  - idPersona: int
+  - tipoCliente: String
+  - cuentaCorrienteHabilitada: boolean
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Empleado {
+  - idEmpleado: int
+  - idPersona: int
+  - legajo: String
+  - nivel: int
+  - puesto: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Proveedor {
+  - idProveedor: int
+  - idPersona: int
+  - rubro: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Persona {
+  - idPersona: int
+  - nombre: String
+  - apellido: String
+  - dni: String
+  - cuit: String
+  - mail: String
+  - razonSocial: String
+  - idIVA: int
+  - telefono: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class IVA {
+  - idIVA: int
+  - tipo: String
+  - alicuota: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Direccion {
+  - idDireccion: int
+  - idPersona: int
+  - idCalle: int
+  - numeroCalle: String
+  - codPostal: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Pais {
+  - idPais: int
+  - nombre: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Provincia {
+  - idProvincia: int
+  - nombre: String
+  - idPais: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Localidad {
+  - idLocalidad: int
+  - nombre: String
+  - idProvincia: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Calle {
+  - idCalle: int
+  - nombre: String
+  - idLocalidad: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Persona <|-- Cliente
+Persona <|-- Empleado
+Persona <|-- Proveedor
+Persona "0..*" -- "1" IVA
+Persona "1" -- "1..*" Direccion
+Direccion "0..*" -- "1" Calle
+Calle "0..*" -- "1" Localidad
+Localidad "0..*" -- "1" Provincia
+Provincia "0..*" -- "1" Pais
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+mainframe sd NotaPedidoInsumos
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "NotaPedidoInsumo" as C
+rectangle "MateriaPrima" as N0
+C -- N0 : "2:
+ComprobarStock"
+rectangle "Empleado" as N1
+C -- N1 : "1:
+VerificarEmpleado"
+rectangle "PresupuestoProveedor" as N2
+C -- N2 : "3:
+SolicitarCotizacion"
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+mainframe sd PagoProv
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "ComprobantePagoProveedor" as C
+rectangle "Proveedor" as N0
+C -- N0 : "1:
+SeleccionarAcreedor"
+rectangle "ComprobanteCompra" as N1
+C -- N1 : "2:
+ImputarFacturaCompra"
+rectangle "FormaPago" as N2
+C -- N2 : "3:
+SeleccionarMedioPago"
+rectangle "OrdenCompra" as N3
+C -- N3 : "4:
+CerrarCircuitoCompra"
+@enduml

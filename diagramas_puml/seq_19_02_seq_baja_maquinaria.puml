@@ -1,0 +1,65 @@
+@startuml
+title Escenario Baja Maquinaria
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Maquinaria" as ME
+boundary "Interfaz BD Maquinaria" as IBE
+actor "BD Maquinaria" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : BajaMaquinaria()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : BajaMaquinaria()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : BajaMaquinaria()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaSeleccionMaquinaria()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionMaquinaria()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : MaquinariaSeleccionada()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : BajaMaquinaria()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : BajaMaquinaria()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

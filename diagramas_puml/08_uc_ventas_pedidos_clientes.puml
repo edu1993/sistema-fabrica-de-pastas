@@ -1,0 +1,50 @@
+@startuml
+mainframe uc Ventas, Pedidos y Clientes
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "Cliente" as Cliente
+actor "BD Cliente" as BDCli
+actor "BD PedidoCliente" as BDPed
+actor "BD RemitoEntrega" as BDRem
+actor "BD ComprobanteVenta" as BDCV
+actor "BD FormaPago" as BDFP
+actor "BD ComprobantePago" as BDCP
+usecase "Administrar Cliente" as UC_Cli
+usecase "Administrar Pedido" as UC_Ped
+usecase "Administrar RemitoEntrega" as UC_Rem
+usecase "Manejar ComprobanteVenta" as UC_CV
+usecase "Seleccionar Tipo de Pago" as UC_TP
+usecase "Manejar ComprobantePago" as UC_CP
+Empleado -- UC_Cli
+Empleado -- UC_Ped
+Empleado -- UC_Rem
+Empleado -- UC_CV
+Empleado -- UC_CP
+Dueno -- UC_Cli
+Dueno -- UC_CV
+Dueno -- UC_CP
+Cliente -- UC_Ped
+Cliente -- UC_Rem
+Cliente -- UC_CV
+Cliente -- UC_CP
+UC_Cli -- BDCli
+UC_Ped -- BDPed
+UC_Rem -- BDRem
+UC_CV -- BDCV
+UC_TP -- BDFP
+UC_CP -- BDCP
+UC_Cli ..> UC_Ped : «extend»
+UC_Cli ..> UC_CV : «extend»
+UC_Ped ..> UC_Rem : «include»
+UC_Ped ..> UC_CV : «include»
+UC_CV <|-- UC_TP
+UC_CV ..> UC_CP : «include»
+@enduml

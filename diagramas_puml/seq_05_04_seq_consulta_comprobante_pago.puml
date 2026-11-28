@@ -1,0 +1,62 @@
+@startuml
+title Escenario Consulta Comprobante Pago
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Comprobante Pago" as ME
+boundary "Interfaz BD Comprobante Pago" as IBE
+actor "BD Comprobante Pago" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ConsultarComprobantePago()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : ConsultarComprobantePago()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : ConsultarComprobantePago()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaSeleccionComprobantePago()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionComprobantePago()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : SeleccionComprobantePago()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : ConsultarComprobantePago()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : ConsultarComprobantePago()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : ComprobantePago()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : ComprobantePago()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaComprobantePago()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

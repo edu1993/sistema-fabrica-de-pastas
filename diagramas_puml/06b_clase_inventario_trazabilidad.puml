@@ -1,0 +1,135 @@
+@startuml
+mainframe class Inventario de Productos, Insumos y Trazabilidad
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Producto {
+  - idProducto: int
+  - nombre: String
+  - descripcion: String
+  - categoria: String
+  - unidadMedida: String
+  - precioUnitario: float
+  - existencia: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Receta {
+  - idReceta: int
+  - idProducto: int
+  - idMaquinaria: int
+  - procedimiento: String
+  - rendimientoKg: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleReceta {
+  - idDetalleReceta: int
+  - idReceta: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetallePedidoCliente {
+  - idDetallePedido: int
+  - idPedidoCliente: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleOrdenProduccion {
+  - idDetalleOrdenProduccion: int
+  - idOrdenProduccion: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadPlaneada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class MateriaPrima {
+  - idMateriaPrima: int
+  - nombre: String
+  - unidadMedida: String
+  - stockActual: float
+  - stockMinimo: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoEntrega {
+  - idDetalleRemitoEntrega: int
+  - idRemitoEntrega: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadEntregada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleNotaPedidoInsumo {
+  - idDetalleNotaPedido: int
+  - idNotaPedidoInsumo: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadSolicitada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoProveedor {
+  - idDetalleRemitoProveedor: int
+  - idRemitoProveedor: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadRecibida: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Producto "1" -- "1" Receta
+Receta "1" -- "1..*" DetalleReceta
+DetalleReceta "0..*" -- "1" MateriaPrima
+Producto "1" -- "0..*" DetallePedidoCliente
+Producto "1" -- "0..*" DetalleOrdenProduccion
+Producto "1" -- "0..*" DetalleRemitoEntrega
+MateriaPrima "1" -- "0..*" DetalleNotaPedidoInsumo
+MateriaPrima "1" -- "0..*" DetalleRemitoProveedor
+@enduml

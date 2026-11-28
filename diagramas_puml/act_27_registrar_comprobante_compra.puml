@@ -1,0 +1,25 @@
+@startuml
+mainframe act RegistrarComprobanteCompra
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "RecibirFacturaProveedor"
+--> "SeleccionarProveedor"
+if "¿existe proveedor?" then
+  -right-> [No] "CrearProveedor (o-o)"
+  --> "CargarRenglonFacturaCompra"
+else
+  --> [Si] "CargarRenglonFacturaCompra"
+endif
+partition "<<iterative>> LOOP" {
+  "CargarRenglonFacturaCompra" --> if "¿Agregar+?" then
+    --> [s] "CargarRenglonFacturaCompra"
+  else
+    --> [n] "GuardarComprobanteCompra"
+  endif
+}
+"GuardarComprobanteCompra" --> (*)
+@enduml

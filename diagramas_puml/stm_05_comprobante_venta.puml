@@ -1,0 +1,19 @@
+@startuml
+mainframe stm Estado - ComprobanteVenta
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Emitido
+state "Emitido" as Emitido
+state "Pendiente de Cobro" as Pendiente
+state "Cobrado con ComprobantePago" as Cobrado
+state "Anulado" as Anulado
+Emitido --> Pendiente : registrar comprobante
+Pendiente --> Cobrado : emitir ComprobantePago
+Emitido --> Anulado : anular comprobante
+Pendiente --> Anulado : anular con nota
+Cobrado --> [*]
+Anulado --> [*]
+@enduml

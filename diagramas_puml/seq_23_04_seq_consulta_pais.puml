@@ -1,0 +1,62 @@
+@startuml
+title Escenario Consulta Pais
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Pais" as ME
+boundary "Interfaz BD Pais" as IBE
+actor "BD Pais" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ConsultarPais()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : ConsultarPais()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : ConsultarPais()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaSeleccionPais()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionPais()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : SeleccionPais()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : ConsultarPais()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : ConsultarPais()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : Pais()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Pais()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaPais()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

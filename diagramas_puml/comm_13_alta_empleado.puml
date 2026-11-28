@@ -1,0 +1,20 @@
+@startuml
+mainframe sd AltaEmpleado
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "Empleado" as C
+rectangle "Persona" as N0
+C -- N0 : "1:
+RegistrarDatosPersonales"
+rectangle "Direccion" as N1
+C -- N1 : "2:
+AsociarDomicilio"
+rectangle "Calle" as N2
+C -- N2 : "3:
+VincularCalle"
+rectangle "Localidad" as N3
+C -- N3 : "4:
+AsignarLocalidad"
+@enduml

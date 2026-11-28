@@ -1,0 +1,65 @@
+@startuml
+title Escenario Baja Localidad
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Localidad" as ME
+boundary "Interfaz BD Localidad" as IBE
+actor "BD Localidad" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : BajaLocalidad()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : BajaLocalidad()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : BajaLocalidad()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaSeleccionLocalidad()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionLocalidad()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : LocalidadSeleccionada()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : BajaLocalidad()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : BajaLocalidad()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

@@ -1,0 +1,140 @@
+@startuml
+mainframe class Personal, Maquinaria y Operaciones de Planta
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Persona {
+  - idPersona: int
+  - nombre: String
+  - apellido: String
+  - dni: String
+  - cuit: String
+  - mail: String
+  - razonSocial: String
+  - idIVA: int
+  - telefono: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Empleado {
+  - idEmpleado: int
+  - idPersona: int
+  - legajo: String
+  - nivel: int
+  - puesto: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class NotaPedidoInsumo {
+  - idNotaPedidoInsumo: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - tipoCompra: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class HojaRuta {
+  - idHojaRuta: int
+  - idEmpleado: int
+  - fechaSalida: Date
+  - zonaReparto: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Mantenimiento {
+  - idMantenimiento: int
+  - idMaquinaria: int
+  - idEmpleado: int
+  - fecha: Date
+  - tareasRealizadas: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenProduccion {
+  - idOrdenProduccion: int
+  - idPlanProduccion: int
+  - idReceta: int
+  - idMaquinaria: int
+  - fechaProgramada: Date
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class RemitoEntrega {
+  - idRemitoEntrega: int
+  - idPedidoCliente: int
+  - idHojaRuta: int
+  - idCliente: int
+  - fechaEmision: Date
+  - estadoEntrega: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Maquinaria {
+  - idMaquinaria: int
+  - nombre: String
+  - modelo: String
+  - sector: String
+  - estadoOperativo: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Receta {
+  - idReceta: int
+  - idProducto: int
+  - idMaquinaria: int
+  - procedimiento: String
+  - rendimientoKg: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Persona <|-- Empleado
+Empleado "1" -- "0..*" HojaRuta
+Empleado "1" -- "0..*" Mantenimiento
+Empleado "1" -- "0..*" NotaPedidoInsumo
+HojaRuta "0..1" -- "0..*" RemitoEntrega
+Maquinaria "0..1" -- "0..*" Mantenimiento
+Maquinaria "1" -- "0..*" OrdenProduccion
+Maquinaria "1" -- "0..*" Receta
+Receta "1" -- "0..*" OrdenProduccion
+@enduml

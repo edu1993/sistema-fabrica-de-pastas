@@ -1,0 +1,86 @@
+@startuml
+title Escenario Alta Calle
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Localidad" as MV0
+control "Manejador Calle" as ME
+boundary "Interfaz BD Localidad" as IBV0
+boundary "Interfaz BD Calle" as IBE
+actor "BD Localidad" as BDV0
+actor "BD Calle" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : AltaCalle()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : AltaCalle()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : AltaCalle()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaAltaCalle()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : IngresoDatos()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : DatosCalle()
+activate ME #BCE3F5
+deactivate ME
+ME -> MV0 : VerificarLocalidad()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> IBV0 : VerificarLocalidad()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> BDV0 : VerificarLocalidad()
+activate BDV0 #F5D6B8
+deactivate BDV0
+BDV0 -> IBV0 : Ok()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> MV0 : Ok()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : GuardarCalle()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : GuardarCalle()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : OK()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : OK()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

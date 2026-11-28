@@ -1,0 +1,86 @@
+@startuml
+title Escenario Alta Mantenimiento
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Maquinaria" as MV0
+control "Manejador Mantenimiento" as ME
+boundary "Interfaz BD Maquinaria" as IBV0
+boundary "Interfaz BD Mantenimiento" as IBE
+actor "BD Maquinaria" as BDV0
+actor "BD Mantenimiento" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : AltaMantenimiento()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : AltaMantenimiento()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : AltaMantenimiento()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaAltaMantenimiento()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : IngresoDatos()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : DatosMantenimiento()
+activate ME #BCE3F5
+deactivate ME
+ME -> MV0 : VerificarMaquinaria()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> IBV0 : VerificarMaquinaria()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> BDV0 : VerificarMaquinaria()
+activate BDV0 #F5D6B8
+deactivate BDV0
+BDV0 -> IBV0 : Ok()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> MV0 : Ok()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : GuardarMantenimiento()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : GuardarMantenimiento()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : OK()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : OK()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

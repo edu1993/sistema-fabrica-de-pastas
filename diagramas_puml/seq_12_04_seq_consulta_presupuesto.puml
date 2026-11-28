@@ -1,0 +1,62 @@
+@startuml
+title Escenario Consulta Presupuesto
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Presupuesto" as ME
+boundary "Interfaz BD Presupuesto" as IBE
+actor "BD Presupuesto" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ConsultarPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : ConsultarPresupuesto()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : ConsultarPresupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaSeleccionPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : SeleccionPresupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : ConsultarPresupuesto()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : ConsultarPresupuesto()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : Presupuesto()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Presupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

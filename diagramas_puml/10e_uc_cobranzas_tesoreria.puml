@@ -1,0 +1,46 @@
+@startuml
+mainframe uc Facturación, Cobranzas y Tesorería
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "Cliente" as Cliente
+actor "BD ComprobanteVenta" as BDCV
+actor "BD FormaPago" as BDFP
+actor "BD ComprobantePago" as BDCP
+actor "BD ComprobanteCompra" as BDCC
+actor "BD ComprobantePagoProveedor" as BDCPP
+usecase "Manejar ComprobanteVenta" as UC_Fact
+usecase "Administrar FormaPago" as UC_FP
+usecase "Manejar ComprobantePago" as UC_Cob
+usecase "Generar Cierre de Caja Diaria" as UC_Caja
+usecase "Manejar ComprobanteCompra" as UC_Comp
+usecase "Manejar ComprobantePagoProveedor" as UC_PP
+Empleado -- UC_Fact
+Empleado -- UC_FP
+Empleado -- UC_Cob
+Empleado -- UC_Caja
+Dueno -- UC_Caja
+Dueno -- UC_Comp
+Dueno -- UC_PP
+Dueno -- UC_Cob
+Cliente -- UC_Fact
+Cliente -- UC_Cob
+UC_Fact -- BDCV
+UC_FP -- BDFP
+UC_Cob -- BDCP
+UC_Caja -- BDCP
+UC_Comp -- BDCC
+UC_PP -- BDCPP
+UC_FP ..> UC_Fact : «include»
+UC_Fact ..> UC_Cob : «include»
+UC_FP ..> UC_Cob : «extend»
+UC_Cob ..> UC_Caja : «include»
+UC_Comp ..> UC_PP : «include»
+@enduml

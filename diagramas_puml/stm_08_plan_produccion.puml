@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - PlanProduccion
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Calculo
+state "En Cálculo Fin Jornada" as Calculo
+state "Materia Prima Validada" as Validado
+state "Órdenes OP Emitidas" as Emitido
+state "Plan Ejecutado" as Completado
+state "En Espera de Insumos" as PendienteMP
+Calculo --> Validado : stock suficiente
+Calculo --> PendienteMP : emitir NotaPedido
+PendienteMP --> Validado : recibir insumo local
+Validado --> Emitido : generar OrdenProduccion
+Emitido --> Completado : finalizar jornada
+Completado --> [*]
+@enduml

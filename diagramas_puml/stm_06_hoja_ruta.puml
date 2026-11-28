@@ -1,0 +1,21 @@
+@startuml
+mainframe stm Estado - HojaRuta de Reparto
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Planificada
+state "Planificada por Zona" as Planificada
+state "Con Chofer y Vehículo" as ChoferAsignado
+state "En Recorrido de Entrega" as EnRecorrido
+state "Cerrada y Rendida" as Rendida
+state "Reprogramada por Contingencia" as Reprogramada
+Planificada --> ChoferAsignado : asignar Empleado
+ChoferAsignado --> EnRecorrido : iniciar salida
+EnRecorrido --> Rendida : entregar todos los remitos
+ChoferAsignado --> Reprogramada : demora climática
+EnRecorrido --> Reprogramada : incidencia en ruta
+Rendida --> [*]
+Reprogramada --> [*]
+@enduml

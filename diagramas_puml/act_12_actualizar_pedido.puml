@@ -1,0 +1,10 @@
+@startuml
+mainframe act ActualizarPedido
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Seleccionar cliente" --> "Seleccionar pedido" --> "Modificar datos" --> "Guardar" --> (*)
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+title Escenario Baja Presupuesto
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Presupuesto" as ME
+boundary "Interfaz BD Presupuesto" as IBE
+actor "BD Presupuesto" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : BajaPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : BajaPresupuesto()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : BajaPresupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaSeleccionPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : PresupuestoSeleccionada()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : BajaPresupuesto()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : BajaPresupuesto()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+mainframe stm Estado - ComprobanteVenta y Cobro
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Borrador
+state "En Emisión / Cálculo IVA" as Borrador
+state "Emitido AFIP / Entregado" as Emitido
+state "Cobrado Parcialmente" as Parcial
+state "Cobrado Total (Cancelado)" as Cobrado
+state "Anulado por Nota Crédito" as Anulado
+Borrador --> Emitido : confirmar venta
+Emitido --> Cobrado : registrar pago total
+Emitido --> Parcial : registrar seña / anticipo
+Parcial --> Cobrado : cancelar saldo
+Emitido --> Anulado : anular comprobante
+Cobrado --> [*]
+Anulado --> [*]
+@enduml

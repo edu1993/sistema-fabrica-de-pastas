@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - ComprobanteCompra y Pago Proveedor
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Recibida
+state "Factura Recibida" as Recibida
+state "Conciliada con Remito y OC" as Validada
+state "Pendiente de Pago" as Pendiente
+state "Pagada (Con Orden de Pago)" as Pagada
+state "Observada por Diferencia" as Observada
+Recibida --> Validada : verificar precios y bultos
+Recibida --> Observada : detectar discrepancia
+Validada --> Pendiente : aprobar liquidación
+Pendiente --> Pagada : emitir PagoProveedor
+Pagada --> [*]
+Observada --> [*]
+@enduml

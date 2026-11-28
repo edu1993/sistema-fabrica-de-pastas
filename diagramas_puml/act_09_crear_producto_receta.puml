@@ -1,0 +1,25 @@
+@startuml
+mainframe act CrearProductoReceta
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "CargarProducto"
+--> "SeleccionarMaquinaria"
+if "¿Existe máquina?" then
+  -right-> [No] "CrearMaquinaria (o-o)"
+  --> "SeleccionarMateriaPrima"
+else
+  --> [Si] "SeleccionarMateriaPrima"
+endif
+partition "<<iterative>> LOOP" {
+  "SeleccionarMateriaPrima" --> if "¿Agregar+?" then
+    --> [s] "SeleccionarMateriaPrima"
+  else
+    --> [n] "GuardarProductoYReceta"
+  endif
+}
+"GuardarProductoYReceta" --> (*)
+@enduml

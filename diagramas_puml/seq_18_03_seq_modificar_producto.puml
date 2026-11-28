@@ -1,0 +1,74 @@
+@startuml
+title Escenario Modificar Producto
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Producto" as ME
+boundary "Interfaz BD Producto" as IBE
+actor "BD Producto" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ModificarProducto()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : ModificarProducto()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : ModificarProducto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaSeleccionProducto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionProducto()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : Producto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaModificarProducto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : IngresoDatos()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : Datos()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : ModificarProducto()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : ModificarProducto()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : Ok()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

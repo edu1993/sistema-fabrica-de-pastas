@@ -1,0 +1,16 @@
+@startuml
+mainframe act ConsultarOC
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) -right-> "BuscarOC"
+if "¿Existe?" then
+  -right-> [N] "CrearOrdCompra (o-o)"
+else
+  -down-> [S] "VerOC"
+endif
+-right-> (*)
+@enduml

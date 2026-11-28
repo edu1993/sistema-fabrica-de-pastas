@@ -1,0 +1,20 @@
+@startuml
+mainframe sd HojaRutaReparto
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "HojaRuta" as C
+rectangle "Empleado" as N0
+C -- N0 : "1:
+AsignarChofer"
+rectangle "RemitoEntrega" as N1
+C -- N1 : "2:
+IncluirRemitos"
+rectangle "PedidoCliente" as N2
+C -- N2 : "3:
+ActualizarEstadoEnRuta"
+rectangle "Cliente" as N3
+C -- N3 : "4:
+RecibirConformidad"
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+mainframe act EmitirOrdenCompra
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Crear Orden de Compra"
+--> "Seleccionar Presupuesto Adjudicado"
+if "¿existe presup.?" then
+  -right-> [No] "CrearPresupuesto (o-o)"
+  --> "ConfirmarRenglonOrdenCompra"
+else
+  --> [Si] "ConfirmarRenglonOrdenCompra"
+endif
+partition "<<iterative>> LOOP" {
+  "ConfirmarRenglonOrdenCompra" --> if "¿Agregar+?" then
+    --> [s] "ConfirmarRenglonOrdenCompra"
+  else
+    --> [n] "GuardarOrdenCompra"
+  endif
+}
+"GuardarOrdenCompra" --> (*)
+@enduml

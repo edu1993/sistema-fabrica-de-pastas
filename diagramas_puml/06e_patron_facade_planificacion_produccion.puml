@@ -1,0 +1,85 @@
+@startuml
+mainframe class Patrón Facade — Planificación y Producción Diaria
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F9E8D2
+skinparam classBorderColor #3B2F2F
+hide circle
+
+class FachadaPlanificacionProduccion <<facade>> {
+  + generarPlanDiario(fecha: Date): PlanProduccion
+  + verificarInsumosDisponibles(idPlan: int): boolean
+  + emitirOrdenesDePlanta(idPlan: int): void
+  + consultarEstadoPlanta(fecha: Date): String
+}
+
+class PedidoCliente {
+  - idPedidoCliente: int
+  - idCliente: int
+  - idPlanProduccion: int
+  - fechaEntrega: Date
+  - frecuencia: String
+  - estado: String
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PlanProduccion {
+  - idPlanProduccion: int
+  - idEmpleado: int
+  - fechaProduccion: Date
+  - estimacionMostradorKg: float
+  - estado: String
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenProduccion {
+  - idOrdenProduccion: int
+  - idPlanProduccion: int
+  - idReceta: int
+  - idMaquinaria: int
+  - estado: String
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Receta {
+  - idReceta: int
+  - idProducto: int
+  - idMaquinaria: int
+  - rendimientoKg: float
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class MateriaPrima {
+  - idMateriaPrima: int
+  - nombre: String
+  - stockActual: float
+  - stockMinimo: float
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Maquinaria {
+  - idMaquinaria: int
+  - nombre: String
+  - sector: String
+  - estadoOperativo: String
+  + Crear(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+FachadaPlanificacionProduccion ..> PedidoCliente
+FachadaPlanificacionProduccion ..> PlanProduccion
+FachadaPlanificacionProduccion ..> OrdenProduccion
+FachadaPlanificacionProduccion ..> Receta
+FachadaPlanificacionProduccion ..> MateriaPrima
+FachadaPlanificacionProduccion ..> Maquinaria
+@enduml

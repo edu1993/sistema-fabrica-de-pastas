@@ -1,0 +1,20 @@
+@startuml
+mainframe sd PresupProv
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "PresupuestoProveedor" as C
+rectangle "NotaPedidoInsumo" as N0
+C -- N0 : "1:
+LeerFaltantes"
+rectangle "Proveedor" as N1
+C -- N1 : "2:
+SolicitarCotizacion"
+rectangle "MateriaPrima" as N2
+C -- N2 : "3:
+CotizarInsumo"
+rectangle "OrdenCompra" as N3
+C -- N3 : "4:
+AdjudicarMejorOferta"
+@enduml

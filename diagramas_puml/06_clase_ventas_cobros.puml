@@ -1,0 +1,126 @@
+@startuml
+mainframe class Ventas y Cobros
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Cliente {
+  - idCliente: int
+  - idPersona: int
+  - tipoCliente: String
+  - cuentaCorrienteHabilitada: boolean
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PedidoCliente {
+  - idPedidoCliente: int
+  - idCliente: int
+  - idPlanProduccion: int
+  - idComprobanteVenta: int
+  - fechaSolicitud: Date
+  - fechaEntrega: Date
+  - tipoPedido: String
+  - frecuencia: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobantePago {
+  - idComprobantePago: int
+  - idComprobanteVenta: int
+  - idCliente: int
+  - idFormaPago: int
+  - fechaPago: Date
+  - importe: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobanteVenta {
+  - idComprobanteVenta: int
+  - idCliente: int
+  - tipoFactura: char
+  - fechaEmision: Date
+  - total: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleFormaPago {
+  - idDetalleFormaPago: int
+  - idComprobanteVenta: int
+  - idFormaPago: int
+  - moneda: String
+  - monto: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class FormaPago {
+  - idFormaPago: int
+  - descripcion: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleComprobanteVenta {
+  - idDetalleComprobanteVenta: int
+  - idComprobanteVenta: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Producto {
+  - idProducto: int
+  - nombre: String
+  - descripcion: String
+  - categoria: String
+  - unidadMedida: String
+  - precioUnitario: float
+  - existencia: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Cliente "1" -- "0..*" ComprobanteVenta
+ComprobanteVenta "0..1" -- "0..*" PedidoCliente
+ComprobanteVenta "1" -- "1..*" DetalleComprobanteVenta
+DetalleComprobanteVenta "0..*" -- "1" Producto
+ComprobanteVenta "1" -- "0..*" DetalleFormaPago
+DetalleFormaPago "0..*" -- "1" FormaPago
+ComprobanteVenta "1" -- "0..*" ComprobantePago
+ComprobantePago "0..*" -- "1" FormaPago
+Cliente "1" -- "0..*" ComprobantePago
+@enduml

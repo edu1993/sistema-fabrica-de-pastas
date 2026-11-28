@@ -1,0 +1,54 @@
+@startuml
+mainframe uc Compras y Proveedores
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "BD MateriaPrima" as BDMP
+actor "BD NotaPedidoInsumo" as BDNP
+actor "BD PresupuestoProveedor" as BDPres
+actor "BD Proveedor" as BDProv
+actor "BD OrdenCompra" as BDOC
+actor "BD RemitoProveedor" as BDRP
+actor "BD ComprobanteCompra" as BDCC
+actor "BD ComprobantePagoProveedor" as BDCPP
+usecase "Administrar MateriaPrima" as UC_MP
+usecase "Administrar NotaPedidoInsumo" as UC_NP
+usecase "Administrar PresupuestoProveedor" as UC_Pres
+usecase "Administrar Proveedor" as UC_Prov
+usecase "Administrar OrdenCompra" as UC_OC
+usecase "Administrar RemitoProveedor" as UC_RemP
+usecase "Manejar ComprobanteCompra" as UC_CC
+usecase "Manejar ComprobantePagoProveedor" as UC_CPP
+Empleado -- UC_MP
+Empleado -- UC_NP
+Empleado -- UC_RemP
+Dueno -- UC_Prov
+Dueno -- UC_Pres
+Dueno -- UC_OC
+Dueno -- UC_CC
+Dueno -- UC_CPP
+UC_MP -- BDMP
+UC_NP -- BDNP
+UC_Pres -- BDPres
+UC_Prov -- BDProv
+UC_OC -- BDOC
+UC_RemP -- BDRP
+UC_CC -- BDCC
+UC_CPP -- BDCPP
+UC_MP ..> UC_NP : «extend»
+UC_MP ..> UC_Pres : «extend»
+UC_MP ..> UC_OC : «extend»
+UC_Prov ..> UC_Pres : «extend»
+UC_Prov ..> UC_OC : «extend»
+UC_Prov ..> UC_CPP : «extend»
+UC_OC ..> UC_RemP : «include»
+UC_RemP ..> UC_CC : «extend»
+UC_CC ..> UC_CPP : «include»
+@enduml

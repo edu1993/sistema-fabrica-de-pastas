@@ -1,0 +1,23 @@
+@startuml
+mainframe stm Estado - PedidoCliente
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Pendiente
+state "Pendiente" as Pendiente
+state "Confirmado" as Confirmado
+state "En Producción" as EnProduccion
+state "Listo para Entrega" as ListoEntrega
+state "Entregado y Facturado" as Entregado
+state "Cancelado (48 hs)" as Cancelado
+Pendiente --> Confirmado : validar anticipación
+Confirmado --> EnProduccion : incluir en PlanProduccion
+EnProduccion --> ListoEntrega : finalizar orden
+ListoEntrega --> Entregado : emitir Remito y Factura
+Pendiente --> Cancelado : anular pedido
+Confirmado --> Cancelado : cancelar con 48hs
+Entregado --> [*]
+Cancelado --> [*]
+@enduml

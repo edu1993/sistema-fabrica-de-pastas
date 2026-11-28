@@ -1,0 +1,25 @@
+@startuml
+mainframe act ControlarRemitoProveedor
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "RecibirMercaderiaProveedor"
+--> "Seleccionar OrdenCompra"
+if "¿existe OC?" then
+  -right-> [No] "CrearOC (o-o)"
+  --> "ControlarRenglonInsumo"
+else
+  --> [Si] "ControlarRenglonInsumo"
+endif
+partition "<<iterative>> LOOP" {
+  "ControlarRenglonInsumo" --> if "¿Agregar+?" then
+    --> [s] "ControlarRenglonInsumo"
+  else
+    --> [n] "GuardarRemitoYActualizarStock"
+  endif
+}
+"GuardarRemitoYActualizarStock" --> (*)
+@enduml

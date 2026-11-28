@@ -1,0 +1,20 @@
+@startuml
+mainframe sd PlanProd
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "PlanProduccion" as C
+rectangle "PedidoCliente" as N0
+C -- N0 : "1:
+SumarRepartosDia"
+rectangle "Receta" as N1
+C -- N1 : "2:
+CalcularInsumos"
+rectangle "MateriaPrima" as N2
+C -- N2 : "3:
+VerificarExistencia"
+rectangle "OrdenProduccion" as N3
+C -- N3 : "4:
+EmitirOrdenes"
+@enduml

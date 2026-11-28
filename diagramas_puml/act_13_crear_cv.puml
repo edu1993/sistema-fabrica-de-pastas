@@ -1,0 +1,25 @@
+@startuml
+mainframe act CrearComprobanteVenta
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Crear comprobante de ventas"
+--> "Seleccionar cliente"
+if "¿existe el cliente?" then
+  -right-> [No] "CrearCliente (o-o)"
+  --> "SeleccionarProducto"
+else
+  --> [Si] "SeleccionarProducto"
+endif
+partition "<<iterative>> LOOP" {
+  "SeleccionarProducto" --> if "¿Agregar+?" then
+    --> [s] "SeleccionarProducto"
+  else
+    --> [n] "Cargar datos comprobante"
+  endif
+}
+"Cargar datos comprobante" --> (*)
+@enduml

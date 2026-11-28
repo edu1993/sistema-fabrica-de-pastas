@@ -1,0 +1,17 @@
+@startuml
+mainframe act ConsultarCV
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) -right-> "BuscarCV"
+if "¿Existe?" then
+  -right-> [N] "Crear comprobante
+venta (o-o)"
+else
+  -down-> [S] "VerCV"
+endif
+-right-> (*)
+@enduml

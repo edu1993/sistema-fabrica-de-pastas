@@ -1,0 +1,19 @@
+@startuml
+mainframe stm Estado - Maquinaria
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Disponible
+state "Disponible / Operativa" as Disponible
+state "En Uso en Producción" as EnUso
+state "En Mantenimiento y Limpieza" as Limpieza
+state "En Reparación Técnica" as Reparacion
+Disponible --> EnUso : asignar OrdenProduccion
+EnUso --> Limpieza : cierre de jornada
+Limpieza --> Disponible : registrar Mantenimiento OK
+EnUso --> Reparacion : detectar desperfecto
+Reparacion --> Disponible : reparar y habilitar
+Limpieza --> [*]
+@enduml

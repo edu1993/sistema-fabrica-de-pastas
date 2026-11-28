@@ -1,0 +1,62 @@
+@startuml
+title Escenario Consulta Nota Pedido Insumo
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Nota Pedido Insumo" as ME
+boundary "Interfaz BD Nota Pedido Insumo" as IBE
+actor "BD Nota Pedido Insumo" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ConsultarNotaPedidoInsumo()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : ConsultarNotaPedidoInsumo()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : ConsultarNotaPedidoInsumo()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : DesplegarPantallaSeleccionNotaPedidoInsumo()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionNotaPedidoInsumo()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : SeleccionNotaPedidoInsumo()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : ConsultarNotaPedidoInsumo()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : ConsultarNotaPedidoInsumo()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : NotaPedidoInsumo()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : NotaPedidoInsumo()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaNotaPedidoInsumo()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

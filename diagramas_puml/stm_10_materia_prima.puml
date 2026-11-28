@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - MateriaPrima e Inventario
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Normal
+state "Stock Normal" as Normal
+state "Bajo Stock Mínimo" as PuntoPedido
+state "Solicitado en OrdenCompra" as EnCompra
+state "Stock Reabastecido" as Repuesto
+state "Stock Crítico / Agotado" as Agotado
+Normal --> PuntoPedido : consumo en OrdenProduccion
+PuntoPedido --> EnCompra : emitir NotaPedido y OC
+PuntoPedido --> Agotado : demanda extraordinaria
+Agotado --> EnCompra : compra urgente local
+EnCompra --> Repuesto : controlar RemitoProveedor
+Repuesto --> [*]
+@enduml

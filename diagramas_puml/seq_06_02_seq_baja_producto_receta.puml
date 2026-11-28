@@ -1,0 +1,65 @@
+@startuml
+title Escenario Baja Receta
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Receta" as ME
+boundary "Interfaz BD Receta" as IBE
+actor "BD Receta" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : BajaReceta()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : BajaReceta()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : BajaReceta()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaSeleccionReceta()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionReceta()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : RecetaSeleccionada()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : BajaReceta()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : BajaReceta()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

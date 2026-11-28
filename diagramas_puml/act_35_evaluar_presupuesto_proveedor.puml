@@ -1,0 +1,25 @@
+@startuml
+mainframe act EvaluarPresupuestoProveedor
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Recibir Cotización Proveedor"
+--> "Seleccionar NotaPedidoInsumo"
+if "¿existe NP?" then
+  -right-> [No] "CrearNotaPedido (o-o)"
+  --> "CargarPrecioCotizadoRenglon"
+else
+  --> [Si] "CargarPrecioCotizadoRenglon"
+endif
+partition "<<iterative>> LOOP" {
+  "CargarPrecioCotizadoRenglon" --> if "¿Agregar+?" then
+    --> [s] "CargarPrecioCotizadoRenglon"
+  else
+    --> [n] "GuardarPresupuestoProveedor"
+  endif
+}
+"GuardarPresupuestoProveedor" --> (*)
+@enduml

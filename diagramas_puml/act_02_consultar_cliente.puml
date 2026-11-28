@@ -1,0 +1,16 @@
+@startuml
+mainframe act ConsultarCliente
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) -right-> "BuscarCliente"
+if "¿Existe?" then
+  -right-> [N] "CrearCliente (o-o)"
+else
+  -down-> [S] "VerCliente"
+endif
+-right-> (*)
+@enduml

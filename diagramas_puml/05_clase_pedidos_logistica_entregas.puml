@@ -1,0 +1,143 @@
+@startuml
+mainframe class Pedidos, Hoja de Ruta y Entregas
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Cliente {
+  - idCliente: int
+  - idPersona: int
+  - tipoCliente: String
+  - cuentaCorrienteHabilitada: boolean
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PedidoCliente {
+  - idPedidoCliente: int
+  - idCliente: int
+  - idPlanProduccion: int
+  - idComprobanteVenta: int
+  - fechaSolicitud: Date
+  - fechaEntrega: Date
+  - tipoPedido: String
+  - frecuencia: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class HojaRuta {
+  - idHojaRuta: int
+  - idEmpleado: int
+  - fechaSalida: Date
+  - zonaReparto: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Empleado {
+  - idEmpleado: int
+  - idPersona: int
+  - legajo: String
+  - nivel: int
+  - puesto: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetallePedidoCliente {
+  - idDetallePedido: int
+  - idPedidoCliente: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class RemitoEntrega {
+  - idRemitoEntrega: int
+  - idPedidoCliente: int
+  - idHojaRuta: int
+  - idCliente: int
+  - fechaEmision: Date
+  - estadoEntrega: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PlanProduccion {
+  - idPlanProduccion: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - fechaProduccion: Date
+  - estimacionMostradorKg: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Producto {
+  - idProducto: int
+  - nombre: String
+  - descripcion: String
+  - categoria: String
+  - unidadMedida: String
+  - precioUnitario: float
+  - existencia: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoEntrega {
+  - idDetalleRemitoEntrega: int
+  - idRemitoEntrega: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadEntregada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Cliente "1" -- "0..*" PedidoCliente
+PedidoCliente "1" -- "1..*" DetallePedidoCliente
+DetallePedidoCliente "0..*" -- "1" Producto
+Empleado "1" -- "0..*" HojaRuta
+Empleado "1" -- "0..*" PlanProduccion
+PlanProduccion "0..1" -- "0..*" PedidoCliente
+Cliente "1" -- "0..*" RemitoEntrega
+PedidoCliente "0..1" -- "0..1" RemitoEntrega
+HojaRuta "0..1" -- "0..*" RemitoEntrega
+RemitoEntrega "1" -- "1..*" DetalleRemitoEntrega
+DetalleRemitoEntrega "0..*" -- "1" Producto
+@enduml

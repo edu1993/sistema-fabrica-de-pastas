@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - Producto Terminado y Lote Fresco
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> EnElaboracion
+state "En Elaboración de Planta" as EnElaboracion
+state "En Cámara Frigorífica" as EnCamara
+state "Reservado para Pedido/Ruta" as Reservado
+state "Vendido / Entregado" as Entregado
+state "Baja por Vencimiento/Merma" as Merma
+EnElaboracion --> EnCamara : finalizar OrdenProduccion
+EnCamara --> Reservado : asignar a PedidoCliente
+Reservado --> Entregado : emitir Remito / Factura
+EnCamara --> Merma : superar vida útil
+Entregado --> [*]
+Merma --> [*]
+@enduml

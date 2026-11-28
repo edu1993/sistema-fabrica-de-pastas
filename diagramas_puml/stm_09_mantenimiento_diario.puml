@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - Mantenimiento Diario
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Programado
+state "Programado Cierre Día" as Programado
+state "En Limpieza y Sanitización" as EnLimpieza
+state "Controlado por Responsable" as Verificado
+state "Constancia Escrita Cerrada" as Registrado
+state "Con Desperfecto Detectado" as ConFalla
+Programado --> EnLimpieza : finalizar producción
+EnLimpieza --> Verificado : completar tareas
+Verificado --> Registrado : firmar planilla
+EnLimpieza --> ConFalla : detectar rotura
+Registrado --> [*]
+ConFalla --> [*]
+@enduml

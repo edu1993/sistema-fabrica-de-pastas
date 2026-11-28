@@ -1,0 +1,25 @@
+@startuml
+mainframe act CrearNotaPedido
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "CrearNota"
+--> "CompletarDatos"
+if "¿Existe empleado?" then
+  -right-> [No] "CrearEmpleado (o-o)"
+  --> "CargarInsumos"
+else
+  --> [Si] "CargarInsumos"
+endif
+partition "<<iterative>> LOOP" {
+  "CargarInsumos" --> if "¿Agregar+?" then
+    --> [s] "CargarInsumos"
+  else
+    --> [n] "GuardarNotaPedido"
+  endif
+}
+"GuardarNotaPedido" --> (*)
+@enduml

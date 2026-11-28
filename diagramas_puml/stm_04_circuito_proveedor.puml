@@ -1,0 +1,19 @@
+@startuml
+mainframe stm Estado - Circuito Proveedor / OrdenCompra
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Solicitada
+state "Solicitada en NotaPedido" as Solicitada
+state "Presupuestada" as Presupuestada
+state "OrdenCompra Emitida" as Emitida
+state "Recibida con RemitoProveedor" as Recibida
+state "Facturada y Pagada" as Facturada
+Solicitada --> Presupuestada : recibir cotizaciones
+Presupuestada --> Emitida : elegir presupuesto
+Emitida --> Recibida : controlar mercadería
+Recibida --> Facturada : registrar factura y pago
+Facturada --> [*]
+@enduml

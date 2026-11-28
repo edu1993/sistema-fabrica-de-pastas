@@ -1,0 +1,46 @@
+@startuml
+mainframe uc Logística, Hoja de Ruta y Entregas
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "Cliente" as Cliente
+actor "BD Cliente" as BDCli
+actor "BD Direccion" as BDDom
+actor "BD PedidoCliente" as BDPed
+actor "BD HojaRuta" as BDHR
+actor "BD RemitoEntrega" as BDRem
+actor "BD Producto" as BDProd
+usecase "Administrar Cliente" as UC_Cli
+usecase "Administrar Dirección" as UC_Dom
+usecase "Administrar Pedido" as UC_Ped
+usecase "Administrar HojaRuta" as UC_HR
+usecase "Administrar RemitoEntrega" as UC_Rem
+usecase "Administrar Producto" as UC_Prod
+Empleado -- UC_Cli
+Empleado -- UC_Dom
+Empleado -- UC_Ped
+Empleado -- UC_HR
+Empleado -- UC_Rem
+Dueno -- UC_HR
+Cliente -- UC_Ped
+Cliente -- UC_Rem
+UC_Cli -- BDCli
+UC_Dom -- BDDom
+UC_Ped -- BDPed
+UC_HR -- BDHR
+UC_Rem -- BDRem
+UC_Prod -- BDProd
+UC_Cli ..> UC_Ped : «extend»
+UC_Dom ..> UC_HR : «include»
+UC_Ped ..> UC_HR : «include»
+UC_HR ..> UC_Rem : «include»
+UC_Ped ..> UC_Rem : «include»
+UC_Prod ..> UC_Rem : «include»
+@enduml

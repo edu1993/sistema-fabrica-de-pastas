@@ -1,0 +1,51 @@
+@startuml
+mainframe uc Personal, Domicilios y Parámetros Fiscales
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "BD Empleado" as BDEmp
+actor "BD Direccion" as BDDir
+actor "BD Calle" as BDCal
+actor "BD Localidad" as BDLoc
+actor "BD Provincia" as BDPrv
+actor "BD Pais" as BDPai
+actor "BD IVA" as BDIVA
+actor "BD FormaPago" as BDFP
+usecase "Administrar Empleado" as UC_Emp
+usecase "Administrar Dirección" as UC_Dir
+usecase "Administrar Calle" as UC_Cal
+usecase "Administrar Localidad" as UC_Loc
+usecase "Administrar Provincia" as UC_Prv
+usecase "Administrar País" as UC_Pai
+usecase "Administrar IVA" as UC_IVA
+usecase "Administrar FormaPago" as UC_FP
+Empleado -- UC_Dir
+Empleado -- UC_Cal
+Empleado -- UC_Loc
+Dueno -- UC_Emp
+Dueno -- UC_Prv
+Dueno -- UC_Pai
+Dueno -- UC_IVA
+Dueno -- UC_FP
+UC_Emp -- BDEmp
+UC_Dir -- BDDir
+UC_Cal -- BDCal
+UC_Loc -- BDLoc
+UC_Prv -- BDPrv
+UC_Pai -- BDPai
+UC_IVA -- BDIVA
+UC_FP -- BDFP
+UC_Dir ..> UC_Emp : «include»
+UC_Cal ..> UC_Dir : «include»
+UC_Loc ..> UC_Cal : «include»
+UC_Prv ..> UC_Loc : «include»
+UC_Pai ..> UC_Prv : «include»
+UC_IVA ..> UC_Emp : «extend»
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+title Escenario Baja Direccion
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Direccion" as ME
+boundary "Interfaz BD Direccion" as IBE
+actor "BD Direccion" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : BajaDireccion()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : BajaDireccion()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : BajaDireccion()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaSeleccionDireccion()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : SeleccionDireccion()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : DireccionSeleccionada()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : BajaDireccion()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : BajaDireccion()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : Ok()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

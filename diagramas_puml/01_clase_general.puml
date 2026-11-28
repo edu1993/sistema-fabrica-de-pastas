@@ -1,0 +1,567 @@
+@startuml
+mainframe class Diagrama General
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Pais {
+  - idPais: int
+  - nombre: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Provincia {
+  - idProvincia: int
+  - nombre: String
+  - idPais: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Localidad {
+  - idLocalidad: int
+  - nombre: String
+  - idProvincia: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Calle {
+  - idCalle: int
+  - nombre: String
+  - idLocalidad: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Direccion {
+  - idDireccion: int
+  - idPersona: int
+  - idCalle: int
+  - numeroCalle: String
+  - codPostal: int
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class IVA {
+  - idIVA: int
+  - tipo: String
+  - alicuota: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Persona {
+  - idPersona: int
+  - nombre: String
+  - apellido: String
+  - dni: String
+  - cuit: String
+  - mail: String
+  - razonSocial: String
+  - idIVA: int
+  - telefono: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Cliente {
+  - idCliente: int
+  - idPersona: int
+  - tipoCliente: String
+  - cuentaCorrienteHabilitada: boolean
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Empleado {
+  - idEmpleado: int
+  - idPersona: int
+  - legajo: String
+  - nivel: int
+  - puesto: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Proveedor {
+  - idProveedor: int
+  - idPersona: int
+  - rubro: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class FormaPago {
+  - idFormaPago: int
+  - descripcion: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Mantenimiento {
+  - idMantenimiento: int
+  - idMaquinaria: int
+  - idEmpleado: int
+  - fecha: Date
+  - tareasRealizadas: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PedidoCliente {
+  - idPedidoCliente: int
+  - idCliente: int
+  - idPlanProduccion: int
+  - idComprobanteVenta: int
+  - fechaSolicitud: Date
+  - fechaEntrega: Date
+  - tipoPedido: String
+  - frecuencia: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetallePedidoCliente {
+  - idDetallePedido: int
+  - idPedidoCliente: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class HojaRuta {
+  - idHojaRuta: int
+  - idEmpleado: int
+  - fechaSalida: Date
+  - zonaReparto: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobantePago {
+  - idComprobantePago: int
+  - idComprobanteVenta: int
+  - idCliente: int
+  - idFormaPago: int
+  - fechaPago: Date
+  - importe: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class RemitoEntrega {
+  - idRemitoEntrega: int
+  - idPedidoCliente: int
+  - idHojaRuta: int
+  - idCliente: int
+  - fechaEmision: Date
+  - estadoEntrega: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoEntrega {
+  - idDetalleRemitoEntrega: int
+  - idRemitoEntrega: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadEntregada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobanteVenta {
+  - idComprobanteVenta: int
+  - idCliente: int
+  - tipoFactura: char
+  - fechaEmision: Date
+  - total: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleComprobanteVenta {
+  - idDetalleComprobanteVenta: int
+  - idComprobanteVenta: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleFormaPago {
+  - idDetalleFormaPago: int
+  - idComprobanteVenta: int
+  - idFormaPago: int
+  - moneda: String
+  - monto: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Maquinaria {
+  - idMaquinaria: int
+  - nombre: String
+  - modelo: String
+  - sector: String
+  - estadoOperativo: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Producto {
+  - idProducto: int
+  - nombre: String
+  - descripcion: String
+  - categoria: String
+  - unidadMedida: String
+  - precioUnitario: float
+  - existencia: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Receta {
+  - idReceta: int
+  - idProducto: int
+  - idMaquinaria: int
+  - procedimiento: String
+  - rendimientoKg: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleReceta {
+  - idDetalleReceta: int
+  - idReceta: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PlanProduccion {
+  - idPlanProduccion: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - fechaProduccion: Date
+  - estimacionMostradorKg: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenProduccion {
+  - idOrdenProduccion: int
+  - idPlanProduccion: int
+  - idReceta: int
+  - idMaquinaria: int
+  - fechaProgramada: Date
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleOrdenProduccion {
+  - idDetalleOrdenProduccion: int
+  - idOrdenProduccion: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadPlaneada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class MateriaPrima {
+  - idMateriaPrima: int
+  - nombre: String
+  - unidadMedida: String
+  - stockActual: float
+  - stockMinimo: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class NotaPedidoInsumo {
+  - idNotaPedidoInsumo: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - tipoCompra: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PresupuestoProveedor {
+  - idPresupuestoProveedor: int
+  - idNotaPedidoInsumo: int
+  - idProveedor: int
+  - fechaEmision: Date
+  - fechaVencimiento: Date
+  - totalCotizado: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenCompra {
+  - idOrdenCompra: int
+  - idPresupuestoProveedor: int
+  - idProveedor: int
+  - fechaEmision: Date
+  - totalOrden: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class RemitoProveedor {
+  - idRemitoProveedor: int
+  - idOrdenCompra: int
+  - idProveedor: int
+  - fechaRecepcion: Date
+  - conformidad: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobanteCompra {
+  - idComprobanteCompra: int
+  - idOrdenCompra: int
+  - idProveedor: int
+  - numeroFactura: String
+  - cae: String
+  - fechaEmision: Date
+  - total: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class ComprobantePagoProveedor {
+  - idComprobantePagoProveedor: int
+  - idComprobanteCompra: int
+  - idProveedor: int
+  - idFormaPago: int
+  - fechaPago: Date
+  - importePagado: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleNotaPedidoInsumo {
+  - idDetalleNotaPedido: int
+  - idNotaPedidoInsumo: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadSolicitada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetallePresupuestoProveedor {
+  - idDetallePresupuesto: int
+  - idPresupuestoProveedor: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleOrdenCompra {
+  - idDetalleOrdenCompra: int
+  - idOrdenCompra: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleRemitoProveedor {
+  - idDetalleRemitoProveedor: int
+  - idRemitoProveedor: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidadRecibida: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleComprobanteCompra {
+  - idDetalleComprobanteCompra: int
+  - idComprobanteCompra: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  - precioUnitario: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Persona <|-- Cliente
+Persona <|-- Empleado
+Persona <|-- Proveedor
+Persona "1" -- "1..*" Direccion
+Persona "0..*" -- "1" IVA
+Direccion "0..*" -- "1" Calle
+Calle "0..*" -- "1" Localidad
+Localidad "0..*" -- "1" Provincia
+Provincia "0..*" -- "1" Pais
+Cliente "1" -- "0..*" PedidoCliente
+PedidoCliente "1" -- "1..*" DetallePedidoCliente
+DetallePedidoCliente "0..*" -- "1" Producto
+PlanProduccion "0..1" -- "0..*" PedidoCliente
+Empleado "1" -- "0..*" PlanProduccion
+Empleado "1" -- "0..*" HojaRuta
+HojaRuta "0..1" -- "0..*" RemitoEntrega
+PedidoCliente "0..1" -- "0..1" RemitoEntrega
+Cliente "1" -- "0..*" RemitoEntrega
+RemitoEntrega "1" -- "1..*" DetalleRemitoEntrega
+DetalleRemitoEntrega "0..*" -- "1" Producto
+Cliente "1" -- "0..*" ComprobanteVenta
+ComprobanteVenta "0..1" -- "0..*" PedidoCliente
+ComprobanteVenta "1" -- "1..*" DetalleComprobanteVenta
+DetalleComprobanteVenta "0..*" -- "1" Producto
+ComprobanteVenta "1" -- "0..*" DetalleFormaPago
+DetalleFormaPago "0..*" -- "1" FormaPago
+ComprobanteVenta "1" -- "0..*" ComprobantePago
+Cliente "1" -- "0..*" ComprobantePago
+ComprobantePago "0..*" -- "1" FormaPago
+Producto "1" -- "1" Receta
+Receta "1" -- "1..*" DetalleReceta
+DetalleReceta "0..*" -- "1" MateriaPrima
+PlanProduccion "1" -- "1..*" OrdenProduccion
+OrdenProduccion "1" -- "1..*" DetalleOrdenProduccion
+DetalleOrdenProduccion "0..*" -- "1" Producto
+Receta "1" -- "0..*" OrdenProduccion
+Maquinaria "1" -- "0..*" Receta
+Maquinaria "1" -- "0..*" OrdenProduccion
+Maquinaria "0..1" -- "0..*" Mantenimiento
+Empleado "1" -- "0..*" Mantenimiento
+Empleado "1" -- "0..*" NotaPedidoInsumo
+NotaPedidoInsumo "1" -- "1..*" DetalleNotaPedidoInsumo
+DetalleNotaPedidoInsumo "0..*" -- "1" MateriaPrima
+NotaPedidoInsumo "1" -- "0..*" PresupuestoProveedor
+Proveedor "1" -- "0..*" PresupuestoProveedor
+PresupuestoProveedor "1" -- "1..*" DetallePresupuestoProveedor
+DetallePresupuestoProveedor "0..*" -- "1" MateriaPrima
+PresupuestoProveedor "1" -- "0..1" OrdenCompra
+Proveedor "1" -- "0..*" OrdenCompra
+OrdenCompra "1" -- "1..*" DetalleOrdenCompra
+DetalleOrdenCompra "0..*" -- "1" MateriaPrima
+OrdenCompra "1" -- "0..*" RemitoProveedor
+Proveedor "1" -- "0..*" RemitoProveedor
+RemitoProveedor "1" -- "1..*" DetalleRemitoProveedor
+DetalleRemitoProveedor "0..*" -- "1" MateriaPrima
+OrdenCompra "1" -- "0..*" ComprobanteCompra
+Proveedor "1" -- "0..*" ComprobanteCompra
+ComprobanteCompra "1" -- "1..*" DetalleComprobanteCompra
+DetalleComprobanteCompra "0..*" -- "1" MateriaPrima
+ComprobanteCompra "1" -- "0..*" ComprobantePagoProveedor
+Proveedor "1" -- "0..*" ComprobantePagoProveedor
+FormaPago "1" -- "0..*" ComprobantePagoProveedor
+@enduml

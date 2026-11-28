@@ -1,0 +1,10 @@
+@startuml
+mainframe act CrearMaquinaria
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "Ingresar datos de Maquinaria" --> "Asignar Sector Productivo" --> "Guardar Maquinaria" --> (*)
+@enduml

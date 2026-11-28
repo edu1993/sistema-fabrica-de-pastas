@@ -1,0 +1,45 @@
+@startuml
+mainframe uc Producción, Recetas y Maquinaria
+left to right direction
+skinparam usecase {
+  BackgroundColor #C9E6F5
+  BorderColor #244061
+  ArrowColor #222222
+}
+skinparam actorStyle stickman
+
+actor "Empleado" as Empleado
+actor "Dueño" as Dueno
+actor "BD Producto" as BDProd
+actor "BD Receta" as BDRec
+actor "BD MateriaPrima" as BDMP
+actor "BD PlanProduccion" as BDPP
+actor "BD OrdenProduccion" as BDOP
+actor "BD Maquinaria" as BDMaq
+usecase "Administrar Producto" as UC_Prod
+usecase "Administrar Receta" as UC_Rec
+usecase "Administrar MateriaPrima" as UC_MP
+usecase "Administrar PlanProduccion" as UC_PP
+usecase "Administrar OrdenProduccion" as UC_OP
+usecase "Administrar Maquinaria" as UC_Maq
+Empleado -- UC_Prod
+Empleado -- UC_Rec
+Empleado -- UC_MP
+Empleado -- UC_PP
+Empleado -- UC_OP
+Empleado -- UC_Maq
+Dueno -- UC_PP
+Dueno -- UC_OP
+UC_Prod -- BDProd
+UC_Rec -- BDRec
+UC_MP -- BDMP
+UC_PP -- BDPP
+UC_OP -- BDOP
+UC_Maq -- BDMaq
+UC_Prod ..> UC_Rec : «include»
+UC_MP ..> UC_Rec : «include»
+UC_Maq ..> UC_Rec : «include»
+UC_PP ..> UC_OP : «include»
+UC_Rec ..> UC_OP : «include»
+UC_Maq ..> UC_OP : «include»
+@enduml

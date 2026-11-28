@@ -1,0 +1,137 @@
+@startuml
+title Escenario Modificar Empleado
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Empleado" as MC
+control "Manejador Direccion" as MD
+control "Manejador Email" as ME
+control "Manejador Telefono" as MT
+control "Manejador Principal" as MP
+boundary "Interfaz BD Empleado" as IBC
+boundary "Interfaz BD Direccion" as IBD
+boundary "Interfaz BD Email" as IBE
+boundary "Interfaz BD Telefono" as IBT
+actor "BD Empleado" as BDC
+actor "BD Direccion" as BDD
+actor "BD Email" as BDE
+actor "BD Telefono" as BDT
+
+activate Emp #F5D6B8
+MP -> IP : desplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : modificarEmpleado()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : modificarEmpleado()
+activate MP #BCE3F5
+deactivate MP
+MP -> MC : modificarEmpleado()
+activate MC #BCE3F5
+deactivate MC
+MC -> IP : desplegarPantallaSeleccionEmpleado()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : seleccionEmpleado()
+activate IP #BCE3F5
+deactivate IP
+IP -> MC : empleadoSeleccionado()
+activate MC #BCE3F5
+deactivate MC
+MC -> IP : desplegarPantallaModificarEmpleado()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : ingresaDatos()
+activate IP #BCE3F5
+deactivate IP
+IP -> MC : datos()
+activate MC #BCE3F5
+deactivate MC
+MC -> MD : modificarDireccion()
+activate MD #BCE3F5
+deactivate MD
+MD -> IBD : modificarDireccion()
+activate IBD #BCE3F5
+deactivate IBD
+IBD -> BDD : modificarDireccion()
+activate BDD #F5D6B8
+deactivate BDD
+BDD -> IBD : Ok()
+activate IBD #BCE3F5
+deactivate IBD
+IBD -> MD : Ok()
+activate MD #BCE3F5
+deactivate MD
+MD -> MC : Ok()
+activate MC #BCE3F5
+deactivate MC
+MC -> ME : modificarEmail()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : modificarEmail()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : modificarEmail()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : Ok()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> MC : Ok()
+activate MC #BCE3F5
+deactivate MC
+MC -> MT : modificarTelefono()
+activate MT #BCE3F5
+deactivate MT
+MT -> IBT : modificarTelefono()
+activate IBT #BCE3F5
+deactivate IBT
+IBT -> BDT : modificarTelefono()
+activate BDT #F5D6B8
+deactivate BDT
+BDT -> IBT : Ok()
+activate IBT #BCE3F5
+deactivate IBT
+IBT -> MT : Ok()
+activate MT #BCE3F5
+deactivate MT
+MT -> MC : Ok()
+activate MC #BCE3F5
+deactivate MC
+MC -> IBC : modificarEmpleado()
+activate IBC #BCE3F5
+deactivate IBC
+IBC -> BDC : modificarEmpleado()
+activate BDC #F5D6B8
+deactivate BDC
+BDC -> IBC : Ok()
+activate IBC #BCE3F5
+deactivate IBC
+IBC -> MC : Ok()
+activate MC #BCE3F5
+deactivate MC
+MC -> MP : datosModificados()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : despliegaPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

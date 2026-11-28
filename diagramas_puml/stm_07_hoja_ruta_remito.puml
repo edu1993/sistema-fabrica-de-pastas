@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - HojaRuta y RemitoEntrega
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Armado
+state "En Armado de Ruta" as Armado
+state "En Carga Refrigerada" as Carga
+state "En Reparto (En Calle)" as Transito
+state "Entregado y Firmado" as Conformado
+state "Rechazado / Observado" as Observado
+Armado --> Carga : asignar remitos
+Carga --> Transito : iniciar recorrido
+Transito --> Conformado : firma conforme cliente
+Transito --> Observado : registrar diferencia
+Conformado --> [*]
+Observado --> [*]
+@enduml

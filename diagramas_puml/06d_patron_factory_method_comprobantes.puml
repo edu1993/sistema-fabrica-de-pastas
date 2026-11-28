@@ -1,0 +1,77 @@
+@startuml
+mainframe class Patrón Factory Method — Emisión de Comprobantes
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F9E8D2
+skinparam classBorderColor #3B2F2F
+hide circle
+
+abstract class CreadorComprobante {
+  + crearComprobante(): IComprobante
+  + registrarEmision(): void
+}
+
+interface IComprobante {
+  + emitir(): void
+  + generarImpresion(): String
+  + obtenerEstado(): String
+}
+
+class CreadorComprobanteVenta {
+  + crearComprobante(): IComprobante
+}
+
+class CreadorRemitoEntrega {
+  + crearComprobante(): IComprobante
+}
+
+class CreadorComprobantePago {
+  + crearComprobante(): IComprobante
+}
+
+class ComprobanteVenta {
+  - idComprobanteVenta: int
+  - idCliente: int
+  - tipoFactura: char
+  - fechaEmision: Date
+  - total: float
+  - estado: String
+  + emitir(): void
+  + generarImpresion(): String
+  + obtenerEstado(): String
+}
+
+class RemitoEntrega {
+  - idRemitoEntrega: int
+  - idPedidoCliente: int
+  - idHojaRuta: int
+  - idCliente: int
+  - fechaEmision: Date
+  - estadoEntrega: String
+  + emitir(): void
+  + generarImpresion(): String
+  + obtenerEstado(): String
+}
+
+class ComprobantePago {
+  - idComprobantePago: int
+  - idComprobanteVenta: int
+  - idCliente: int
+  - idFormaPago: int
+  - fechaPago: Date
+  - importe: float
+  + emitir(): void
+  + generarImpresion(): String
+  + obtenerEstado(): String
+}
+
+CreadorComprobante ..> IComprobante : «use»
+CreadorComprobante <|-- CreadorComprobanteVenta
+CreadorComprobante <|-- CreadorRemitoEntrega
+CreadorComprobante <|-- CreadorComprobantePago
+IComprobante <|.. ComprobanteVenta
+IComprobante <|.. RemitoEntrega
+IComprobante <|.. ComprobantePago
+CreadorComprobanteVenta ..> ComprobanteVenta : «create»
+CreadorRemitoEntrega ..> RemitoEntrega : «create»
+CreadorComprobantePago ..> ComprobantePago : «create»
+@enduml

@@ -1,0 +1,128 @@
+@startuml
+title Escenario Alta Cliente
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Cliente" as MC
+control "Manejador Direccion" as MD
+control "Manejador Email" as ME
+control "Manejador Telefono" as MT
+control "Manejador Principal" as MP
+boundary "Interfaz BD Cliente" as IBC
+boundary "Interfaz BD Direccion" as IBD
+boundary "Interfaz BD Email" as IBE
+boundary "Interfaz BD Telefono" as IBT
+actor "BD Cliente" as BDC
+actor "BD Direccion" as BDD
+actor "BD Email" as BDE
+actor "BD Telefono" as BDT
+
+activate Emp #F5D6B8
+MP -> IP : 1. desplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : altaCliente()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : altaCliente()
+activate MP #BCE3F5
+deactivate MP
+MP -> MC : altaCliente()
+activate MC #BCE3F5
+deactivate MC
+MC -> IP : 5. desplegarPantallaRegistrarCliente()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : 6. registrarCliente()
+activate IP #BCE3F5
+deactivate IP
+IP -> MC : 7. registrarCliente()
+activate MC #BCE3F5
+deactivate MC
+MC -> MD : 8. registrarDireccion()
+activate MD #BCE3F5
+deactivate MD
+MD -> IBD : 9. registrarDireccion()
+activate IBD #BCE3F5
+deactivate IBD
+IBD -> BDD : 10. registrarDireccion()
+activate BDD #F5D6B8
+deactivate BDD
+BDD -> IBD : 11. OK()
+activate IBD #BCE3F5
+deactivate IBD
+IBD -> MD : 12. OK()
+activate MD #BCE3F5
+deactivate MD
+MD -> MC : 13. OK()
+activate MC #BCE3F5
+deactivate MC
+MC -> ME : registrarEmail()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : registrarEmail()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : registrarEmail()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : OK()
+activate ME #BCE3F5
+deactivate ME
+ME -> MC : OK()
+activate MC #BCE3F5
+deactivate MC
+MC -> MT : registrarTelefono()
+activate MT #BCE3F5
+deactivate MT
+MT -> IBT : registrarTelefono()
+activate IBT #BCE3F5
+deactivate IBT
+IBT -> BDT : registrarTelefono()
+activate BDT #F5D6B8
+deactivate BDT
+BDT -> IBT : OK()
+activate IBT #BCE3F5
+deactivate IBT
+IBT -> MT : OK()
+activate MT #BCE3F5
+deactivate MT
+MT -> MC : OK()
+activate MC #BCE3F5
+deactivate MC
+MC -> IBC : registrarCliente()
+activate IBC #BCE3F5
+deactivate IBC
+IBC -> BDC : registrarCliente()
+activate BDC #F5D6B8
+deactivate BDC
+BDC -> IBC : OK()
+activate IBC #BCE3F5
+deactivate IBC
+IBC -> MC : OK()
+activate MC #BCE3F5
+deactivate MC
+MC -> MP : clienteRegistrado()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : desplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

@@ -1,0 +1,86 @@
+@startuml
+title Escenario Alta Presupuesto
+hide footbox
+skinparam sequence {
+  ActorBackgroundColor #F5D6B8
+  ActorBorderColor #222222
+  ParticipantBackgroundColor #BCE3F5
+  ParticipantBorderColor #222222
+  LifeLineBorderColor #222222
+  LifeLineBackgroundColor #BCE3F5
+  ArrowColor #222222
+}
+
+actor "Empleado" as Emp
+boundary "Interfaz Principal" as IP
+control "Manejador Principal" as MP
+control "Manejador Proveedor" as MV0
+control "Manejador Presupuesto" as ME
+boundary "Interfaz BD Proveedor" as IBV0
+boundary "Interfaz BD Presupuesto" as IBE
+actor "BD Proveedor" as BDV0
+actor "BD Presupuesto" as BDE
+
+activate Emp #F5D6B8
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : AltaPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+IP -> MP : AltaPresupuesto()
+activate MP #BCE3F5
+deactivate MP
+MP -> ME : AltaPresupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> IP : PantallaAltaPresupuesto()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : IngresoDatos()
+activate IP #BCE3F5
+deactivate IP
+IP -> ME : DatosPresupuesto()
+activate ME #BCE3F5
+deactivate ME
+ME -> MV0 : VerificarProveedor()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> IBV0 : VerificarProveedor()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> BDV0 : VerificarProveedor()
+activate BDV0 #F5D6B8
+deactivate BDV0
+BDV0 -> IBV0 : Ok()
+activate IBV0 #BCE3F5
+deactivate IBV0
+IBV0 -> MV0 : Ok()
+activate MV0 #BCE3F5
+deactivate MV0
+MV0 -> ME : Ok()
+activate ME #BCE3F5
+deactivate ME
+ME -> IBE : GuardarPresupuesto()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> BDE : GuardarPresupuesto()
+activate BDE #F5D6B8
+deactivate BDE
+BDE -> IBE : OK()
+activate IBE #BCE3F5
+deactivate IBE
+IBE -> ME : OK()
+activate ME #BCE3F5
+deactivate ME
+ME -> MP : OK()
+activate MP #BCE3F5
+deactivate MP
+MP -> IP : DesplegarPantallaPrincipal()
+activate IP #BCE3F5
+deactivate IP
+Emp -> IP : Salir()
+activate IP #BCE3F5
+deactivate IP
+deactivate Emp
+@enduml

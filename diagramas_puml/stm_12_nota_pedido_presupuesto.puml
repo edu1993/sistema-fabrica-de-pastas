@@ -1,0 +1,20 @@
+@startuml
+mainframe stm Estado - NotaPedidoInsumo y Presupuesto
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Detectado
+state "Faltante Detectado" as Detectado
+state "Nota de Pedido Emitida" as Solicitado
+state "Presupuestos Recibidos" as Cotizado
+state "Presupuesto Adjudicado" as Adjudicado
+state "Rechazado por Precio" as Desestimado
+Detectado --> Solicitado : generar NotaPedidoInsumo
+Solicitado --> Cotizado : cargar PresupuestoProveedor
+Cotizado --> Adjudicado : emitir OrdenCompra
+Cotizado --> Desestimado : descartar cotización
+Adjudicado --> [*]
+Desestimado --> [*]
+@enduml

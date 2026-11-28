@@ -1,0 +1,77 @@
+@startuml
+mainframe class Patrón Strategy — Medios de Pago y Facturación
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F9E8D2
+skinparam classBorderColor #3B2F2F
+hide circle
+
+class ComprobanteVenta {
+  - idComprobanteVenta: int
+  - idCliente: int
+  - fechaEmision: Date
+  - total: float
+  - estrategiaPago: IEstrategiaPago
+  + setEstrategiaPago(e: IEstrategiaPago): void
+  + procesarCobro(): boolean
+}
+
+interface IEstrategiaPago {
+  + validarPago(cliente: Cliente, monto: float): boolean
+  + calcularTotal(subtotal: float): float
+  + ejecutarCobro(monto: float): boolean
+}
+
+class DetalleFormaPago {
+  - idDetalleFormaPago: int
+  - idComprobanteVenta: int
+  - idFormaPago: int
+  - monto: float
+  + Crear(): void
+  + Leer(): void
+}
+
+class FormaPago {
+  - idFormaPago: int
+  - descripcion: String
+  + Crear(): void
+  + Leer(): void
+}
+
+class EstrategiaEfectivo {
+  - requiereCambio: boolean
+  + validarPago(cliente: Cliente, monto: float): boolean
+  + calcularTotal(subtotal: float): float
+  + ejecutarCobro(monto: float): boolean
+}
+
+class EstrategiaDebito {
+  - nroLotePosnet: String
+  - ultimos4Digitos: String
+  + validarPago(cliente: Cliente, monto: float): boolean
+  + calcularTotal(subtotal: float): float
+  + ejecutarCobro(monto: float): boolean
+}
+
+class EstrategiaTransferencia {
+  - cbuAlias: String
+  - nroOperacion: String
+  + validarPago(cliente: Cliente, monto: float): boolean
+  + calcularTotal(subtotal: float): float
+  + ejecutarCobro(monto: float): boolean
+}
+
+class EstrategiaCuentaCorriente {
+  - diaVencimientoMensual: int
+  + validarPago(cliente: Cliente, monto: float): boolean
+  + calcularTotal(subtotal: float): float
+  + ejecutarCobro(monto: float): boolean
+}
+
+ComprobanteVenta "1" o-- "1" IEstrategiaPago
+ComprobanteVenta "1" -- "0..*" DetalleFormaPago
+FormaPago "1" -- "0..*" DetalleFormaPago
+IEstrategiaPago <|.. EstrategiaEfectivo
+IEstrategiaPago <|.. EstrategiaDebito
+IEstrategiaPago <|.. EstrategiaTransferencia
+IEstrategiaPago <|.. EstrategiaCuentaCorriente
+@enduml

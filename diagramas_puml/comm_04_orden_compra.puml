@@ -1,0 +1,20 @@
+@startuml
+mainframe sd OrdComp
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "OrdenCompra" as C
+rectangle "Proveedor" as N0
+C -- N0 : "1:
+VerificarExistencia"
+rectangle "PresupuestoProveedor" as N1
+C -- N1 : "2:
+VerificarPresupuesto"
+rectangle "NotaPedidoInsumo" as N2
+C -- N2 : "3:
+VerificarPedido"
+rectangle "ComprobanteCompra" as N3
+C -- N3 : "4:
+RegistrarFactura"
+@enduml

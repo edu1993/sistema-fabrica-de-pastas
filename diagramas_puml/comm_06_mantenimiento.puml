@@ -1,0 +1,17 @@
+@startuml
+mainframe sd MantenimientoMaq
+skinparam rectangle {
+  BackgroundColor #C9F0F5
+  BorderColor #222222
+}
+rectangle "Mantenimiento" as C
+rectangle "Maquinaria" as N0
+C -- N0 : "1:
+SeleccionarMaquina"
+rectangle "Empleado" as N1
+C -- N1 : "2:
+AsignarResponsable"
+rectangle "OrdenProduccion" as N2
+C -- N2 : "3:
+VerificarCierreJornada"
+@enduml

@@ -1,0 +1,139 @@
+@startuml
+mainframe class Producción, Recetas y Maquinaria
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing true
+skinparam class {
+  BackgroundColor #F9E8D2
+  BorderColor #5C4B3B
+  ArrowColor #333333
+  HeaderBackgroundColor #F3D9B1
+  FontName Liberation Sans
+  FontSize 11
+}
+
+class Producto {
+  - idProducto: int
+  - nombre: String
+  - descripcion: String
+  - categoria: String
+  - unidadMedida: String
+  - precioUnitario: float
+  - existencia: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Receta {
+  - idReceta: int
+  - idProducto: int
+  - idMaquinaria: int
+  - procedimiento: String
+  - rendimientoKg: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleReceta {
+  - idDetalleReceta: int
+  - idReceta: int
+  - nroRenglon: int
+  - idMateriaPrima: int
+  - cantidad: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class PlanProduccion {
+  - idPlanProduccion: int
+  - idEmpleado: int
+  - fechaEmision: Date
+  - fechaProduccion: Date
+  - estimacionMostradorKg: float
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class OrdenProduccion {
+  - idOrdenProduccion: int
+  - idPlanProduccion: int
+  - idReceta: int
+  - idMaquinaria: int
+  - fechaProgramada: Date
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class MateriaPrima {
+  - idMateriaPrima: int
+  - nombre: String
+  - unidadMedida: String
+  - stockActual: float
+  - stockMinimo: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Maquinaria {
+  - idMaquinaria: int
+  - nombre: String
+  - modelo: String
+  - sector: String
+  - estadoOperativo: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class DetalleOrdenProduccion {
+  - idDetalleOrdenProduccion: int
+  - idOrdenProduccion: int
+  - nroRenglon: int
+  - idProducto: int
+  - cantidadPlaneada: float
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+class Mantenimiento {
+  - idMantenimiento: int
+  - idMaquinaria: int
+  - idEmpleado: int
+  - fecha: Date
+  - tareasRealizadas: String
+  - estado: String
+  + Crear(): void
+  + Borrar(): void
+  + Actualizar(): void
+  + Leer(): void
+}
+
+Producto "1" -- "1" Receta
+Receta "1" -- "1..*" DetalleReceta
+DetalleReceta "0..*" -- "1" MateriaPrima
+PlanProduccion "1" -- "1..*" OrdenProduccion
+Receta "1" -- "0..*" OrdenProduccion
+OrdenProduccion "1" -- "1..*" DetalleOrdenProduccion
+Producto "1" -- "0..*" DetalleOrdenProduccion
+Maquinaria "1" -- "0..*" Receta
+Maquinaria "1" -- "0..*" OrdenProduccion
+Maquinaria "0..1" -- "0..*" Mantenimiento
+@enduml

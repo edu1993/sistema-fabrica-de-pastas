@@ -1,0 +1,19 @@
+@startuml
+mainframe stm Estado - OrdenProduccion
+skinparam state {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  ArrowColor #222222
+}
+[*] --> Planificada
+state "Planificada" as Planificada
+state "En Elaboración" as EnElaboracion
+state "Finalizada" as Finalizada
+state "Anulada" as Anulada
+Planificada --> EnElaboracion : asignar receta y máquina
+EnElaboracion --> Finalizada : registrar lote producido
+Planificada --> Anulada : cancelar orden
+EnElaboracion --> Anulada : detener por falla
+Finalizada --> [*]
+Anulada --> [*]
+@enduml

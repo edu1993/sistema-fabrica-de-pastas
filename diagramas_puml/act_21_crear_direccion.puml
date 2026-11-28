@@ -1,0 +1,43 @@
+@startuml
+mainframe act CrearDireccion
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) -down-> "AgregarDireccion"
+-down-> "CargarDatos"
+-down-> "SeleccionarPais"
+if "¿E?" then
+  -left-> [N] "CargarPais"
+  -down-> "SeleccionarProvincia"
+else
+  -down-> [S] "SeleccionarProvincia"
+endif
+if "¿E?" then
+  -left-> [N] "CargarProvincia"
+  -down-> "SeleccionarLocalidad"
+else
+  -down-> [S] "SeleccionarLocalidad"
+endif
+if "¿E?" then
+  -left-> [N] "CargarLocalidad"
+  -down-> "SeleccionarCalle"
+else
+  -down-> [S] "SeleccionarCalle"
+endif
+if "¿E?" then
+  -left-> [N] "CargarCalle"
+  -down-> "SeleccionarIVA"
+else
+  -down-> [S] "SeleccionarIVA"
+endif
+if "¿E?" then
+  -left-> [N] "CargarTipoIVA"
+  -down-> "GuardarDireccion"
+else
+  -down-> [S] "GuardarDireccion"
+endif
+-right-> (*)
+@enduml

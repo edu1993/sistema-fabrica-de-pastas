@@ -1,0 +1,25 @@
+@startuml
+mainframe act CrearOC
+skinparam activity {
+  BackgroundColor #F7F4D0
+  BorderColor #333333
+  DiamondBackgroundColor #C5E0B4
+  DiamondBorderColor #333333
+}
+(*) --> "CrearOC"
+--> "SeleccionarProveedor"
+if "¿existe proveedor?" then
+  -right-> [No] "CrearProveedor (o-o)"
+  --> "AgregarInsumos"
+else
+  --> [Si] "AgregarInsumos"
+endif
+partition "<<iterative>> LOOP" {
+  "AgregarInsumos" --> if "¿Agregar+?" then
+    --> [s] "AgregarInsumos"
+  else
+    --> [n] "GuardarOC"
+  endif
+}
+"GuardarOC" --> (*)
+@enduml
