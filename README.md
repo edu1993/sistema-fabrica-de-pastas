@@ -5,7 +5,7 @@ Trabajo Práctico Final de la cátedra **Diseño de Sistemas de Información** �
 * **Alumno:** Alvarez, Juan Eduardo
 * **Profesores:** Carabelli, Luis / Tolosa, David
 * **Fecha de entrega:** 30/11/2026
-* **Link del prototipo publicado:** *(pegar aquí el enlace de GitHub Pages)*
+* **Link del prototipo publicado:** [sistema-fabrica-de-pastas](https://edu1993.github.io/sistema-fabrica-de-pastas/)
 
 ---
 
